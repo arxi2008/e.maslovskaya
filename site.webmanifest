@@ -1,0 +1,16 @@
+{
+  "name": "Елена Масловская — реклама, чат-боты, воронки",
+  "short_name": "Е. Масловская",
+  "description": "Таргет в Instagram, Facebook и ВКонтакте, чат-боты в Telegram и воронки продаж.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F2E8",
+  "theme_color": "#F7F2E8",
+  "lang": "ru",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

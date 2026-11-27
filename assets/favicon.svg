@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Елена Масловская">
+  <rect width="64" height="64" rx="3" fill="#1B1915"/>
+  <rect x="3" y="3" width="58" height="58" rx="2" fill="none" stroke="#F7F2E8" stroke-opacity=".55"/>
+  <text x="32" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="27" fill="#F7F2E8" text-anchor="middle">ЕМ</text>
+  <rect x="26" y="47" width="12" height="1.6" fill="#96602F"/>
+</svg>

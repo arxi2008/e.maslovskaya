@@ -1,0 +1,9 @@
+# robots.txt — maslovskaya.by
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Нет смысла индексировать служебные адреса
+Disallow: /404.html
+
+Sitemap: https://maslovskaya.by/sitemap.xml

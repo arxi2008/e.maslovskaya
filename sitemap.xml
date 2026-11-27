@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://maslovskaya.by/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://maslovskaya.by/images/elena-hero-750.webp</image:loc>
+      <image:title>Елена Масловская — таргетолог</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://maslovskaya.by/assets/og.jpg</image:loc>
+      <image:title>Елена Масловская — реклама, чат-боты, воронки</image:title>
+    </image:image>
+  </url>
+</urlset>
