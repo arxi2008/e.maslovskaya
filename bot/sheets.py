@@ -22,7 +22,7 @@ from config import (
 
 log = logging.getLogger(__name__)
 
-HEADERS = ["Дата", "Имя", "Telegram", "Ниша", "Боль", "Бюджет", "Текущие результаты", "Резюме диалога"]
+HEADERS = ["Дата", "Имя", "Telegram", "Ниша", "Боль", "Бюджет", "Текущие результаты", "Ссылка", "Резюме диалога"]
 
 
 def _row(lead):
@@ -34,6 +34,7 @@ def _row(lead):
         lead.get("pain") or "",
         lead.get("budget") or "",
         lead.get("results") or "",
+        lead.get("site") or "",
         lead.get("summary") or "",
     ]
 
@@ -71,7 +72,7 @@ def _append_sync(lead):
     service = build("sheets", "v4", credentials=creds, cache_discovery=False)
     values = service.spreadsheets().values()
 
-    existing = values.get(spreadsheetId=GOOGLE_SHEET_ID, range=GOOGLE_SHEET_TAB + "!A1:H1").execute()
+    existing = values.get(spreadsheetId=GOOGLE_SHEET_ID, range=GOOGLE_SHEET_TAB + "!A1:I1").execute()
     if not existing.get("values"):
         values.update(
             spreadsheetId=GOOGLE_SHEET_ID,
@@ -82,7 +83,7 @@ def _append_sync(lead):
 
     values.append(
         spreadsheetId=GOOGLE_SHEET_ID,
-        range=GOOGLE_SHEET_TAB + "!A:H",
+        range=GOOGLE_SHEET_TAB + "!A:I",
         valueInputOption="RAW",
         insertDataOption="INSERT_ROWS",
         body={"values": [_row(lead)]},

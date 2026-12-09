@@ -1,0 +1,13 @@
+meta:
+  environment: python
+  toolchain:
+    name: pip
+    version: "3.11"
+
+build:
+  requirements: requirements.txt
+
+run:
+  persistenceMount: /data
+  containerPort: 80
+  command: python bot.py

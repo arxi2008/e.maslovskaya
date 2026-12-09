@@ -48,6 +48,7 @@ def init_db():
                 pain       TEXT,
                 budget     TEXT,
                 results    TEXT,
+                site       TEXT,
                 summary    TEXT,
                 created_at TEXT
             );
@@ -60,6 +61,10 @@ def init_db():
             );
             """
         )
+        # миграция: в старых базах колонки site нет
+        cols = {r["name"] for r in db.execute("PRAGMA table_info(leads)")}
+        if "site" not in cols:
+            db.execute("ALTER TABLE leads ADD COLUMN site TEXT")
         db.commit()
 
 
@@ -143,8 +148,8 @@ def save_lead(chat_id, username, full_name, data):
     with _lock:
         db = connect()
         cur = db.execute(
-            """INSERT INTO leads (chat_id, username, full_name, niche, pain, budget, results, summary, created_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            """INSERT INTO leads (chat_id, username, full_name, niche, pain, budget, results, site, summary, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (
                 chat_id,
                 username,
@@ -153,6 +158,7 @@ def save_lead(chat_id, username, full_name, data):
                 str(data.get("pain") or ""),
                 str(data.get("budget") or ""),
                 str(data.get("results") or ""),
+                str(data.get("site") or ""),
                 str(data.get("summary") or ""),
                 _now(),
             ),

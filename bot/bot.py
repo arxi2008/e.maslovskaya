@@ -72,6 +72,7 @@ async def run_tool(name, args, ctx):
             "pain": args.get("pain", ""),
             "budget": args.get("budget", ""),
             "results": args.get("results", ""),
+            "site": args.get("site", ""),
             "summary": args.get("summary", ""),
         }
         lead_id = storage.save_lead(ctx["chat_id"], ctx["username"], ctx["full_name"], lead)
@@ -93,6 +94,7 @@ async def run_tool(name, args, ctx):
     if name == "notify_owner":
         if not ADMIN_ID:
             return json.dumps({"status": "skipped", "reason": "ADMIN_ID не задан"}, ensure_ascii=False)
+        site = str(args.get("site") or "").strip()
         text = (
             "🔥 <b>Новый лид на аудит</b>\n\n"
             "<b>Кто:</b> {name} (@{user})\n"
@@ -106,6 +108,8 @@ async def run_tool(name, args, ctx):
                 budget=html.escape(str(args.get("budget") or "—")),
             )
         )
+        if site:
+            text += "\n<b>Ссылка:</b> " + html.escape(site)
         try:
             await ctx["bot"].send_message(ADMIN_ID, text)
             return json.dumps({"status": "sent"}, ensure_ascii=False)
@@ -161,7 +165,9 @@ async def ask_agent(chat_id, ctx):
 
 WELCOME = (
     "Привет! 👋\n\n"
-    "Чтобы записаться на бесплатный аудит рекламы, ответь на несколько вопросов - это займёт минуту."
+    "Я " + OWNER_NAME + ", маркетолог и таргетолог. Провожу бесплатный экспресс-аудит рекламы — "
+    "посмотрю, где проседает.\n\n"
+    "Ответь на несколько вопросов, это займёт минуту."
 )
 
 
