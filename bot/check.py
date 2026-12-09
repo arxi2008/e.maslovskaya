@@ -9,7 +9,6 @@ import aiohttp
 
 from config import (
     ADMIN_ID,
-    AGENT_NAME,
     BOT_TOKEN,
     GOOGLE_SHEET_ID,
     GOOGLE_TOKEN,
@@ -57,7 +56,7 @@ async def main():
         print("ок — ID %s" % GOOGLE_SHEET_ID)
 
     print()
-    print("Персона: %s → передаёт лиды %s" % (AGENT_NAME, OWNER_NAME))
+    print("Лиды передаются: %s" % OWNER_NAME)
     print("Итог:", "всё готово" if ok else "есть проблемы, см. выше")
     return 0 if ok else 1
 

@@ -46,8 +46,7 @@ MEMORY_WINDOW = _int("MEMORY_WINDOW", 10)      # Window Buffer Memory: 10 соо
 REMINDER_AFTER = _int("REMINDER_AFTER", 2)     # напомнить после 2 сообщений без ответа
 MAX_TOOL_ROUNDS = _int("MAX_TOOL_ROUNDS", 4)   # защита от зацикливания агента
 
-# --- Персоны ---
-AGENT_NAME = _get("AGENT_NAME", "Мария")       # как агент представляется
+# --- Персона ---
 OWNER_NAME = _get("OWNER_NAME", "Елена")       # кому передаёт лиды
 
 # --- Хранение ---

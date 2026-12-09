@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  // Бот с ИИ-ассистентом «Мария» (см. проект elena-bot)
+  // Telegram-бот с бесплатным экспресс-аудитом (см. проект elena-bot)
   var BOT_URL = 'https://t.me/maslovsky_helper_bot';
   var TELEGRAM_USER = 'maslovskayaelena'; // личный аккаунт Елены — для прямой связи
 
@@ -100,6 +100,7 @@
       if (e.target === teaserClose) return;
       hideTeaser();
       track('teaser_to_bot');
+      window.open(BOT_URL, '_blank', 'noopener');
     });
   }
 
