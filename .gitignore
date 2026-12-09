@@ -1,0 +1,16 @@
+# Секреты и локальные данные
+.env
+google_credentials.json
+google_token.json
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+leads.csv
+leads.jsonl
+
+# Служебное
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+images/src/

@@ -1,0 +1,8 @@
+.env
+google_credentials.json
+google_token.json
+bot.sqlite3*
+leads.csv
+__pycache__/
+.venv/
+*.pyc

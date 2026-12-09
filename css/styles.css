@@ -138,7 +138,7 @@ ul,ol{padding:0;list-style:none}
 .btn:hover svg{transform:translateX(3px)}
 .btn--ghost{--btn-bg:transparent;--btn-fg:var(--ink);--btn-bd:var(--line-2)}
 .btn--ghost:hover{background:var(--paper-2);color:var(--ink);border-color:var(--ink)}
-.btn--sm{padding:10px 16px;font-size:13px}
+.btn--sm{padding:10px 16px;font-size:13px}.btn--cta{position:relative;padding:15px 26px;font-size:14.5px;font-weight:700;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);border-color:var(--accent-2);color:#fff;box-shadow:0 14px 30px -14px rgba(122,74,34,.75)}.btn--cta::after{content:"";position:absolute;inset:-3px;border:1px solid rgba(150,96,47,.45);border-radius:calc(var(--r) + 3px);pointer-events:none;animation:ctaPulse 2.6s var(--ease) infinite}.btn--cta:hover{background:linear-gradient(135deg,var(--accent-2) 0%,#5E3818 100%);border-color:#5E3818;color:#fff;box-shadow:0 18px 36px -14px rgba(122,74,34,.85)}@keyframes ctaPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:0;transform:scale(1.06)}}@media (prefers-reduced-motion:reduce){.btn--cta::after{animation:none;opacity:.5}}
 .btn--block{width:100%}
 
 .burger{
@@ -530,7 +530,7 @@ h3{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2vw,24px);line-
   .sheet::before{display:none}
   .grain{opacity:.025}
   .hero{padding-top:30px}
-  .hero-actions .btn{flex:1 1 100%}
+  .hero-actions .btn{flex:1 1 100%}.btn--cta{padding:14px 20px;font-size:14px}
   .tag-note{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin-top:12px;max-width:none;transform:none;box-shadow:none}
   .steps{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr}
