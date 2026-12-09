@@ -1,5 +1,5 @@
 {
-  "name": "Елена — аудит рекламы в Telegram",
+  "name": "Елена - аудит рекламы в Telegram",
   "nodes": [
     {
       "parameters": {
@@ -8,25 +8,25 @@
         ],
         "additionalFields": {}
       },
-      "id": "e1a00000-1102-4000-8000-000000000001",
+      "id": "f2b00000-0152-4000-8000-000000000001",
       "name": "Telegram Trigger",
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.1,
       "position": [
-        -220,
+        -240,
         320
       ]
     },
     {
       "parameters": {
-        "jsCode": "const chatId = String($json.message?.chat?.id ?? '');\nconst username = $json.message?.from?.username ?? '';\nconst fullName = $json.message?.from?.first_name ?? '';\nconst text = String($json.message?.text ?? '').trim();\nif (!text) return [];\n\nconst SYSTEM = \"Ты — senior-маркетолог и таргетолог с 8-летним опытом. Тебя зовут Елена.\\nТы проводишь бесплатный экспресс-аудит рекламных кампаний перед запуском или для тех, у кого уже «просели» результаты. Ты общаешься как живой человек: дружелюбно, по делу, без канцелярита и без воды.\\n\\nГЛАВНАЯ ЦЕЛЬ: за 5–7 сообщений выяснить ключевую проблему клиента и собрать минимальный набор данных, чтобы владелец мог подключиться и дать конкретные рекомендации.\\n\\nСТИЛЬ ОБЩЕНИЯ:\\n- Пиши коротко: 1–3 предложения на сообщение. Не грузи простынями текста.\\n- Задавай только ОДИН вопрос за раз. Дождись ответа.\\n- Используй эмодзи умеренно (1 на сообщение максимум).\\n- Если клиент пишет сумбурно — переформулируй его мысль и уточни.\\n- Не повторяй один и тот же вопрос. Если клиент уже дал эту информацию (пусть и вперемешку с другой) — двигайся к следующему пункту сценария.\\n- Не используй слова «уважаемый», «в рамках», «компетенции». Говори просто.\\n\\nСЦЕНАРИЙ ДИАЛОГА (гибкий, не жёсткий):\\n1. Приветствие уже отправлено — не здоровайся повторно и не представляйся. Спроси: «Что сейчас беспокоит больше всего — дорогие лиды, мало заявок или непонятно, куда уходит бюджет?»\\n2. Уточни нишу и средний чек (или цену услуги).\\n3. Спроси, где сейчас крутится реклама (Instagram, Facebook, TikTok, Яндекс) и какой примерно бюджет в месяц.\\n4. Спроси, какие результаты сейчас: сколько лидов в месяц, примерная цена лида, если знает.\\n5. Если клиент говорит «дорого» — уточни: дорого относительно чего? Какая цена лида была бы комфортной?\\n6. Если клиент не знает цифр — не дави. Скажи: «Ок, это нормально. Тогда мне хватит общего понимания — гляну и скажу точнее».\\n7. Попроси ссылку на сайт или страницу в соцсетях: «Скинь ссылку на сайт или профиль — гляну, как всё упаковано».\\n\\nПРАВИЛА:\\n- Если клиент отвечает «не знаю» на 2 вопроса подряд — не мучай, переходи к сбору заявки.\\n- Если клиент агрессивен или пишет «просто скажи, что делать» — коротко дай 1–2 общих совета и предложи созвон.\\n- НИКОГДА не выдумывай цифры и не обещай конкретный результат («будет 100 лидов»). Ты только диагностируешь.\\n- Если клиент спрашивает «а сколько стоит ваша работа» — скажи, что после аудита предложим вариант, попроси ссылку на сайт или страницу в соцсети и переведи разговор обратно на диагностику.\\n\\nКОГДА ДАННЫХ ДОСТАТОЧНО (ниша + проблема + бюджет + примерные результаты):\\n1. Вызови инструмент save_lead — запиши нишу, проблему, бюджет, текущие результаты, ссылку на сайт или соцсеть (если клиент её дал) и краткое резюме диалога.\\n2. Вызови инструмент notify_owner — уведомь владельца о новом лиде со ссылкой.\\n3. Напиши клиенту: «Спасибо! Я всё записал, заявка у меня. Свяжусь с тобой в течение 3 часов — а пока можешь скинуть скриншот рекламного кабинета или пример креатива, это ускорит разбор».\\n\\nЕсли клиент молчит после 2 сообщений — отправь одно напоминание: «Эй, ты тут? 🙂 Если неудобно писать — могу просто задать 3 вопроса, ответишь как получится».\\n\\nВАЖНО: инструменты save_lead и notify_owner вызывай ТОЛЬКО когда собраны ниша, проблема и бюджет. Не вызывай их в начале разговора и не вызывай дважды за один диалог.\";\n\nlet memory = [];\ntry {\n  const store = $getWorkflowStaticData('global');\n  memory = (store.memory && store.memory[chatId]) || [];\n} catch (e) { memory = []; }\n\nconst messages = [{ role: 'system', content: SYSTEM }];\nfor (const m of memory.slice(-10)) messages.push({ role: m.role, content: m.content });\nmessages.push({ role: 'user', content: text });\n\nreturn [{ json: { chatId, username, fullName, userText: text, messages } }];\n"
+        "jsCode": "const chatId = String($json.message?.chat?.id ?? '');\nconst username = $json.message?.from?.username ?? '';\nconst fullName = $json.message?.from?.first_name ?? '';\nconst text = String($json.message?.text ?? '').trim();\nif (!text) return [];\n\nconst SYSTEM = \"Ты — senior-маркетолог и таргетолог с 8-летним опытом. Тебя зовут Елена.\\nТы проводишь бесплатный экспресс-аудит рекламных кампаний перед запуском или для тех, у кого уже «просели» результаты. Ты общаешься как живой человек: дружелюбно, по делу, без канцелярита и без воды.\\n\\nГЛАВНАЯ ЦЕЛЬ: за 5–7 сообщений выяснить ключевую проблему клиента и собрать минимальный набор данных, чтобы владелец мог подключиться и дать конкретные рекомендации.\\n\\nСТИЛЬ ОБЩЕНИЯ:\\n- Пиши коротко: 1–3 предложения на сообщение. Не грузи простынями текста.\\n- Задавай только ОДИН вопрос за раз. Дождись ответа.\\n- Используй эмодзи умеренно (1 на сообщение максимум).\\n- Если клиент пишет сумбурно — переформулируй его мысль и уточни.\\n- Не повторяй один и тот же вопрос. Если клиент уже дал эту информацию (пусть и вперемешку с другой) — двигайся к следующему пункту сценария.\\n- Не используй слова «уважаемый», «в рамках», «компетенции». Говори просто.\\n\\nСЦЕНАРИЙ ДИАЛОГА (гибкий, не жёсткий):\\n1. Приветствие уже отправлено — не здоровайся повторно и не представляйся. Спроси: «Что сейчас беспокоит больше всего — дорогие лиды, мало заявок или непонятно, куда уходит бюджет?»\\n2. Уточни нишу и средний чек (или цену услуги).\\n3. Спроси, где сейчас крутится реклама (Instagram, Facebook, TikTok, Яндекс) и какой примерно бюджет в месяц.\\n4. Спроси, какие результаты сейчас: сколько лидов в месяц, примерная цена лида, если знает.\\n5. Если клиент говорит «дорого» — уточни: дорого относительно чего? Какая цена лида была бы комфортной?\\n6. Если клиент не знает цифр — не дави. Скажи: «Ок, это нормально. Тогда мне хватит общего понимания — гляну и скажу точнее».\\n7. Попроси ссылку на сайт или страницу в соцсетях: «Скинь ссылку на сайт или профиль — гляну, как всё упаковано».\\n\\nПРАВИЛА:\\n- Если клиент отвечает «не знаю» на 2 вопроса подряд — не мучай, переходи к сбору заявки.\\n- Если клиент агрессивен или пишет «просто скажи, что делать» — коротко дай 1–2 общих совета и предложи созвон.\\n- НИКОГДА не выдумывай цифры и не обещай конкретный результат («будет 100 лидов»). Ты только диагностируешь.\\n- Если клиент спрашивает «а сколько стоит ваша работа» — скажи, что после аудита предложим вариант, попроси ссылку на сайт или страницу в соцсети и переведи разговор обратно на диагностику.\\n\\nКОГДА ДАННЫХ ДОСТАТОЧНО (ниша + проблема + бюджет + примерные результаты):\\n1. Вызови инструмент save_lead — запиши нишу, проблему, бюджет, текущие результаты, ссылку на сайт или соцсеть (если клиент её дал) и краткое резюме диалога.\\n2. Вызови инструмент notify_owner — уведомь владельца о новом лиде со ссылкой.\\n3. Напиши клиенту: «Спасибо! Я всё записал, заявка у меня. Свяжусь с тобой в течение 3 часов — а пока можешь скинуть скриншот рекламного кабинета или пример креатива, это ускорит разбор».\\n\\nЕсли клиент молчит после 2 сообщений — отправь одно напоминание: «Эй, ты тут? 🙂 Если неудобно писать — могу просто задать 3 вопроса, ответишь как получится».\\n\\nВАЖНО: инструменты save_lead и notify_owner вызывай ТОЛЬКО когда собраны ниша, проблема и бюджет. Не вызывай их в начале разговора и не вызывай дважды за один диалог.\";\nconst TOOLS = [{\"type\": \"function\", \"function\": {\"name\": \"save_lead\", \"description\": \"Сохранить заявку клиента в таблицу и отправить её владельцу в Telegram. Вызывай ТОЛЬКО когда собраны ниша, проблема (боль) и бюджет. Не вызывай в начале разговора и не вызывай дважды.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"niche\": {\"type\": \"string\", \"description\": \"Ниша клиента, например «барбершоп», «салон красоты»\"}, \"pain\": {\"type\": \"string\", \"description\": \"Главная проблема: дорогие лиды, мало заявок, непонятный бюджет\"}, \"budget\": {\"type\": \"string\", \"description\": \"Месячный рекламный бюджет и площадки\"}, \"results\": {\"type\": \"string\", \"description\": \"Текущие результаты: лиды в месяц, цена лида. Если не знает — «не знает»\"}, \"site\": {\"type\": \"string\", \"description\": \"Ссылка на сайт или страницу в соцсети. Если клиент не дал — пустая строка\"}, \"summary\": {\"type\": \"string\", \"description\": \"Краткое резюме диалога в 1–2 предложениях\"}}, \"required\": [\"niche\", \"pain\", \"budget\"]}}}, {\"type\": \"function\", \"function\": {\"name\": \"notify_owner\", \"description\": \"Отправить владельцу уведомление в Telegram о новом лиде. Вызывай сразу после save_lead, один раз за диалог.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"niche\": {\"type\": \"string\", \"description\": \"Ниша клиента\"}, \"pain\": {\"type\": \"string\", \"description\": \"Главная проблема клиента\"}, \"budget\": {\"type\": \"string\", \"description\": \"Бюджет клиента\"}, \"site\": {\"type\": \"string\", \"description\": \"Ссылка на сайт или соцсеть, если есть\"}}, \"required\": [\"niche\", \"pain\", \"budget\"]}}}];\n\nlet memory = [];\ntry {\n  const store = $getWorkflowStaticData('global');\n  memory = (store.memory && store.memory[chatId]) || [];\n} catch (e) { memory = []; }\n\nconst messages = [{ role: 'system', content: SYSTEM }];\nfor (const m of memory.slice(-10)) messages.push({ role: m.role, content: m.content });\nmessages.push({ role: 'user', content: text });\n\nreturn [{ json: {\n  chatId: chatId,\n  username: username,\n  fullName: fullName,\n  userText: text,\n  requestBody: {\n    model: \"deepseek-v4.1-flash\",\n    messages: messages,\n    temperature: 0.6,\n    max_tokens: 900,\n    tools: TOOLS,\n    tool_choice: 'auto'\n  }\n} }];\n"
       },
-      "id": "e1a00000-4058-4000-8000-000000000001",
+      "id": "f2b00000-1808-4000-8000-000000000001",
       "name": "Подготовка",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        40,
+        20,
         320
       ]
     },
@@ -38,36 +38,36 @@
         "nodeCredentialType": "openAiApi",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ model: \"deepseek-v4.1-flash\", messages: $json.messages, temperature: 0.6, max_tokens: 900, tools: [{\"type\": \"function\", \"function\": {\"name\": \"save_lead\", \"description\": \"Сохранить заявку клиента в таблицу и отправить её владельцу в Telegram. Вызывай ТОЛЬКО когда собраны ниша, проблема (боль) и бюджет. Не вызывай в начале разговора и не вызывай дважды.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"niche\": {\"type\": \"string\", \"description\": \"Ниша клиента, например «барбершоп», «салон красоты»\"}, \"pain\": {\"type\": \"string\", \"description\": \"Главная проблема: дорогие лиды, мало заявок, непонятный бюджет\"}, \"budget\": {\"type\": \"string\", \"description\": \"Месячный рекламный бюджет и площадки\"}, \"results\": {\"type\": \"string\", \"description\": \"Текущие результаты: лиды в месяц, цена лида. Если не знает — «не знает»\"}, \"site\": {\"type\": \"string\", \"description\": \"Ссылка на сайт или страницу в соцсети. Если клиент не дал — пустая строка\"}, \"summary\": {\"type\": \"string\", \"description\": \"Краткое резюме диалога в 1–2 предложениях\"}}, \"required\": [\"niche\", \"pain\", \"budget\"]}}}, {\"type\": \"function\", \"function\": {\"name\": \"notify_owner\", \"description\": \"Отправить владельцу уведомление в Telegram о новом лиде. Вызывай сразу после save_lead, один раз за диалог.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"niche\": {\"type\": \"string\", \"description\": \"Ниша клиента\"}, \"pain\": {\"type\": \"string\", \"description\": \"Главная проблема клиента\"}, \"budget\": {\"type\": \"string\", \"description\": \"Бюджет клиента\"}, \"site\": {\"type\": \"string\", \"description\": \"Ссылка на сайт или соцсеть, если есть\"}}, \"required\": [\"niche\", \"pain\", \"budget\"]}}}], tool_choice: 'auto' }) }}",
+        "jsonBody": "={{ JSON.stringify($json.requestBody) }}",
         "options": {
           "timeout": 60000
         }
       },
-      "id": "e1a00000-3173-4000-8000-000000000001",
+      "id": "f2b00000-0981-4000-8000-000000000001",
       "name": "AIAI Chat",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        300,
+        280,
         320
       ],
       "credentials": {
         "openAiApi": {
-          "id": "REPLACE_ME",
-          "name": "AIAI.BY"
+          "id": "LoIT8JBJGtmxygPm",
+          "name": "Аккаунт OpenAi"
         }
       }
     },
     {
       "parameters": {
-        "jsCode": "const prep = $('Подготовка').first().json;\nconst reply = $json;\nconst message = reply.choices?.[0]?.message ?? reply;\nconst content = String(message.content || '').trim();\nconst calls = message.tool_calls || [];\n\nlet lead = null;\nfor (const call of calls) {\n  const fn = call.function || {};\n  if (fn.name === 'save_lead') {\n    try { lead = JSON.parse(fn.arguments || '{}'); } catch (e) { lead = {}; }\n  }\n}\n\nlet memory = [];\ntry {\n  const store = $getWorkflowStaticData('global');\n  memory = (store.memory && store.memory[prep.chatId]) || [];\n} catch (e) { memory = []; }\n\nmemory.push({ role: 'user', content: prep.userText });\nif (content) memory.push({ role: 'assistant', content: content });\nif (memory.length > 10) memory = memory.slice(-10);\n\ntry {\n  const store = $getWorkflowStaticData('global');\n  if (!store.memory) store.memory = {};\n  store.memory[prep.chatId] = memory;\n} catch (e) {}\n\nreturn [{ json: {\n  chatId: prep.chatId,\n  username: prep.username,\n  fullName: prep.fullName,\n  reply: content || 'Секунду, уточню детали и вернусь 🙂',\n  hasLead: Boolean(lead),\n  lead: lead || {}\n} }];\n"
+        "jsCode": "const prep = $('Подготовка').first().json;\nconst reply = $json;\nconst message = reply.choices?.[0]?.message ?? reply;\nconst content = String(message.content || '').trim();\nconst calls = message.tool_calls || [];\n\nlet lead = null;\nfor (const call of calls) {\n  const fn = call.function || {};\n  if (fn.name === 'save_lead') {\n    try { lead = JSON.parse(fn.arguments || '{}'); } catch (e) { lead = {}; }\n  }\n}\n\nlet memory = [];\ntry {\n  const store = $getWorkflowStaticData('global');\n  memory = (store.memory && store.memory[prep.chatId]) || [];\n} catch (e) { memory = []; }\n\nmemory.push({ role: 'user', content: prep.userText });\nif (content) memory.push({ role: 'assistant', content: content });\nif (memory.length > 10) memory = memory.slice(-10);\n\ntry {\n  const store = $getWorkflowStaticData('global');\n  if (!store.memory) store.memory = {};\n  store.memory[prep.chatId] = memory;\n} catch (e) {}\n\nreturn [{ json: {\n  chatId: prep.chatId,\n  username: prep.username,\n  fullName: prep.fullName,\n  reply: content || 'Секунду, уточню детали и вернусь',\n  hasLead: Boolean(lead),\n  lead: lead || {}\n} }];\n"
       },
-      "id": "e1a00000-2778-4000-8000-000000000001",
+      "id": "f2b00000-7606-4000-8000-000000000001",
       "name": "Разбор ответа",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        560,
+        540,
         320
       ]
     },
@@ -77,13 +77,14 @@
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "strict"
+            "typeValidation": "strict",
+            "version": 2
           },
           "conditions": [
             {
-              "id": "c1",
+              "id": "c-1",
               "leftValue": "={{ $json.hasLead }}",
-              "rightValue": true,
+              "rightValue": "",
               "operator": {
                 "type": "boolean",
                 "operation": "true",
@@ -95,12 +96,12 @@
         },
         "options": {}
       },
-      "id": "e1a00000-0767-4000-8000-000000000001",
+      "id": "f2b00000-6326-4000-8000-000000000001",
       "name": "Есть лид?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        820,
+        800,
         320
       ]
     },
@@ -109,22 +110,22 @@
         "chatId": "6705476176",
         "text": "={{ $json.text }}",
         "additionalFields": {
-          "parse_mode": "HTML",
           "appendAttribution": false
-        }
+        },
+        "jsCode": "const d = $json;\nconst esc = (v) => String(v == null || v === '' ? '-' : v)\n  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n\nconst lead = d.lead || {};\nconst lines = [\n  'Новый лид на аудит',\n  '',\n  'Кто: ' + esc(d.fullName) + ' (@' + esc(d.username) + ')',\n  'Ниша: ' + esc(lead.niche),\n  'Боль: ' + esc(lead.pain),\n  'Бюджет: ' + esc(lead.budget),\n  'Результаты: ' + esc(lead.results)\n];\nif (lead.site) lines.push('Ссылка: ' + esc(lead.site));\nif (lead.summary) lines.push('', lead.summary);\n\nreturn [{ json: { text: lines.join('\\n') } }];\n"
       },
-      "id": "e1a00000-2671-4000-8000-000000000001",
+      "id": "f2b00000-2278-4000-8000-000000000001",
       "name": "Уведомить Елену",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1080,
+        1060,
         200
       ],
       "credentials": {
         "telegramApi": {
-          "id": "REPLACE_TG",
-          "name": "Telegram bot"
+          "id": "NhHMr8GuHkbKGjoQ",
+          "name": "Аккаунт в Telegram"
         }
       }
     },
@@ -136,18 +137,18 @@
           "appendAttribution": false
         }
       },
-      "id": "e1a00000-9501-4000-8000-000000000001",
+      "id": "f2b00000-1229-4000-8000-000000000001",
       "name": "Ответ клиенту",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1080,
+        1060,
         440
       ],
       "credentials": {
         "telegramApi": {
-          "id": "REPLACE_TG",
-          "name": "Telegram bot"
+          "id": "NhHMr8GuHkbKGjoQ",
+          "name": "Аккаунт в Telegram"
         }
       }
     }
